@@ -26,7 +26,7 @@ export function Hero({ revealed }: { revealed: boolean }) {
                 {couple.monogram}
               </span>
               <span className="font-display text-[0.6rem] tracking-[0.3em] text-muted-foreground uppercase">
-                Your photograph here
+                {"\n"}
               </span>
             </>
           }
