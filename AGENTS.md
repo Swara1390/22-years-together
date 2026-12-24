@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All visitor-facing words, dates, photo slots, images and music are defined in `src/content/site.ts`; components read from it and never hard-code them. Why: the owner swaps photos and text in one place.
+- Page pieces live in `src/components/anniversary/` as small reusable components; textures reach CSS through `--img-*` variables set on the page root in `src/routes/index.tsx`, and scene/animation styles live in `src/styles.css`. Why: surfaces and the opening sequence share the same artwork.
+- Animations are plain CSS transitions/keyframes driven by state classes (no animation library). Why: the opening sequence is timing-sensitive and must stay lightweight.

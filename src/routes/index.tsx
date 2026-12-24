@@ -1,23 +1,85 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { Hero } from "@/components/anniversary/Hero";
+import { MusicControl } from "@/components/anniversary/MusicControl";
+import { MusicProvider, useMusic } from "@/components/anniversary/MusicProvider";
+import { Opening } from "@/components/anniversary/Opening";
+import {
+  Closing,
+  LetterSection,
+  MemoriesSection,
+  MusicSection,
+  TravelSection,
+} from "@/components/anniversary/Sections";
+import { site } from "@/content/site";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Bhagyashree & Subodh — 22 Years Together";
+const DESCRIPTION =
+  "An invitation to celebrate 22 years of Bhagyashree & Subodh Bangale, 25 December 2004 – 2026.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+/** Textures are exposed as CSS variables so every surface in styles.css can use them. */
+const textureVars = {
+  "--img-velvet": `url(${site.textures.velvet})`,
+  "--img-persian": `url(${site.textures.persian})`,
+  "--img-curtain": `url(${site.textures.curtain})`,
+  "--img-parchment": `url(${site.textures.parchment})`,
+} as CSSProperties;
+
+type Phase = "opening" | "revealing" | "open";
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <MusicProvider>
+      <Page />
+    </MusicProvider>
+  );
+}
+
+function Page() {
+  const [phase, setPhase] = useState<Phase>("opening");
+  const { play } = useMusic();
+
+  const handleReveal = useCallback(() => setPhase("revealing"), []);
+  const handleDone = useCallback(() => setPhase("open"), []);
+
+  // The page stays still behind the envelope and curtains until they have opened.
+  useEffect(() => {
+    if (phase === "open") return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [phase]);
+
+  return (
+    <div style={textureVars}>
+      <main>
+        <Hero revealed={phase !== "opening"} />
+        <MemoriesSection />
+        <MusicSection />
+        <TravelSection />
+        <LetterSection />
+      </main>
+      <Closing />
+      {phase !== "opening" && <MusicControl />}
+      {phase !== "open" && <Opening onBegin={play} onReveal={handleReveal} onDone={handleDone} />}
     </div>
   );
 }
