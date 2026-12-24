@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { site, type Photo } from "@/content/site";
+import { site, type PhotoSlot } from "@/content/site";
 
 /**
  * Antique gold frame. Pass `photo` to show a picture; without one it shows `placeholder`.
@@ -11,7 +11,7 @@ export function GoldFrame({
   placeholder,
   className,
 }: {
-  photo: Photo | null;
+  photo: PhotoSlot;
   placeholder: ReactNode;
   className?: string;
 }) {
@@ -20,8 +20,8 @@ export function GoldFrame({
       className={cn("relative aspect-[4/5] drop-shadow-[0_40px_50px_oklch(0_0_0/0.7)]", className)}
     >
       <div className="frame-slot">
-        {photo ? (
-          <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" />
+        {photo.src ? (
+          <img src={photo.src} alt={photo.caption} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
             {placeholder}

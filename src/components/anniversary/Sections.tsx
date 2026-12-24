@@ -1,139 +1,345 @@
-import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { site, type PhotoSlot } from "@/content/site";
+import { GoldFrame } from "./GoldFrame";
 import { MemoryPanel } from "./MemoryPanel";
-import { useMusic } from "./MusicProvider";
+import { MusicPlayer } from "./MusicPlayer";
 import { Ornament } from "./Ornament";
+import { OvalFrame } from "./OvalFrame";
+import { Print } from "./Print";
 import { Reveal } from "./Reveal";
 import { SectionShell } from "./SectionShell";
+import { Starburst } from "./Starburst";
 
-const NUMERALS = ["i", "ii", "iii", "iv", "v", "vi"];
+/**
+ * Slot numbers shown on empty frames, so each one is easy to point at.
+ * 1 is the hero frame; the rest follow the page from top to bottom.
+ */
+const FIRST = { wedding: 2, gallery: 3, cover: 9, travel: 10, family: 15, then: 19, now: 20 };
 
-export function MemoriesSection() {
+const EMPTY: PhotoSlot = { src: null, caption: "" };
+const pick = (slots: PhotoSlot[], index: number) => slots[index] ?? EMPTY;
+
+const cornerBase = "pointer-events-none absolute w-28 opacity-90 sm:w-44 md:w-56";
+
+/** Four gilded corners hugging the edges of a section. */
+function GildedCorners() {
+  const src = site.images.gildedCorner;
+  return (
+    <>
+      <img src={src} alt="" loading="lazy" className={cn(cornerBase, "top-2 left-2")} />
+      <img src={src} alt="" loading="lazy" className={cn(cornerBase, "top-2 right-2 -scale-x-100")} />
+      <img src={src} alt="" loading="lazy" className={cn(cornerBase, "bottom-2 left-2 -scale-y-100")} />
+      <img src={src} alt="" loading="lazy" className={cn(cornerBase, "right-2 bottom-2 -scale-100")} />
+    </>
+  );
+}
+
+export function WeddingSection() {
+  const { wedding, images } = site;
   return (
     <SectionShell
-      id="memories"
-      surface="persian"
-      chapter="Chapter One"
-      title="Memories"
-      lede="Twenty-two years, one photograph at a time."
+      id="wedding"
+      surface="velvet"
+      chapter={wedding.chapter}
+      title={wedding.title}
+      lede={wedding.lede}
+      backdrop={
+        <img
+          src={images.manuscript}
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute top-0 left-0 w-[46vw] max-w-md opacity-85"
+        />
+      }
     >
-      <div className="grid gap-12 sm:grid-cols-3 sm:gap-8 md:gap-12">
-        {site.memories.map((photo, index) => (
-          <Reveal key={index} delay={index * 160} className={index === 1 ? "sm:mt-16" : ""}>
-            <MemoryPanel photo={photo} label={NUMERALS[index] ?? ""} className="aspect-[4/5]" />
+      <Reveal variant="scale" className="relative mx-auto w-[min(74vw,400px)]">
+        <OvalFrame slot={wedding.photo} number={FIRST.wedding} />
+        <img
+          src={images.floral}
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute -right-[22%] -bottom-[6%] w-[52%] rotate-90"
+        />
+      </Reveal>
+      <Reveal delay={200} className="mt-10 flex flex-col items-center text-center">
+        <p className="text-gold-foil px-2 pb-1 font-script text-4xl sm:text-5xl">
+          {wedding.photo.caption}
+        </p>
+      </Reveal>
+    </SectionShell>
+  );
+}
+
+export function GallerySection() {
+  const { gallery } = site;
+  const photos = gallery.photos;
+  const n = FIRST.gallery;
+  return (
+    <SectionShell
+      id="gallery"
+      surface="persian"
+      chapter={gallery.chapter}
+      title={gallery.title}
+      lede={gallery.lede}
+    >
+      <div className="grid gap-14 md:grid-cols-3 md:items-center md:gap-12">
+        <div className="order-2 grid grid-cols-2 gap-8 md:order-1 md:grid-cols-1 md:gap-14">
+          <Reveal variant="left">
+            <MemoryPanel slot={pick(photos, 1)} number={n + 1} aspect="aspect-[4/5]" />
           </Reveal>
-        ))}
+          <Reveal variant="left" delay={160}>
+            <MemoryPanel slot={pick(photos, 2)} number={n + 2} aspect="aspect-[4/3]" />
+          </Reveal>
+        </div>
+
+        <div className="order-1 flex flex-col gap-14 md:order-2">
+          <Reveal variant="scale">
+            <figure>
+              <GoldFrame
+                photo={pick(photos, 0)}
+                placeholder={
+                  <>
+                    <span className="font-script text-3xl leading-none text-gold/80">No. {n}</span>
+                    <span className="font-display text-[0.55rem] tracking-[0.28em] text-muted-foreground uppercase">
+                      Photograph to come
+                    </span>
+                  </>
+                }
+              />
+              <figcaption className="mt-4 text-center text-base text-foreground/75 italic sm:text-lg">
+                {pick(photos, 0).caption}
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={160} className="mx-auto w-4/5">
+            <MemoryPanel slot={pick(photos, 3)} number={n + 3} aspect="aspect-[3/2]" />
+          </Reveal>
+        </div>
+
+        <div className="order-3 grid grid-cols-2 gap-8 md:grid-cols-1 md:gap-14">
+          <Reveal variant="right">
+            <MemoryPanel slot={pick(photos, 4)} number={n + 4} aspect="aspect-[4/3]" />
+          </Reveal>
+          <Reveal variant="right" delay={160}>
+            <MemoryPanel slot={pick(photos, 5)} number={n + 5} aspect="aspect-[4/5]" />
+          </Reveal>
+        </div>
       </div>
     </SectionShell>
   );
 }
 
 export function MusicSection() {
-  const { playing, toggle } = useMusic();
+  const { music, images } = site;
   return (
     <SectionShell
       id="music"
-      surface="velvet"
-      chapter="Chapter Two"
-      title="Our Music"
-      lede="The songs that have played through every season."
+      surface="none"
+      chapter={music.chapter}
+      title={music.title}
+      lede={music.lede}
+      backdrop={
+        <>
+          <img
+            src={images.rosesPainting}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-wine-deep/85 via-wine-deep/45 to-wine-deep/85" />
+        </>
+      }
     >
-      <Reveal className="mx-auto max-w-xl">
-        <div className="memory-panel flex flex-col items-center gap-6 px-6 py-12 text-center sm:px-12">
-          <p className="font-script text-4xl text-gold/80">{site.music.title}</p>
-          <p className="font-display text-[0.65rem] tracking-[0.3em] text-muted-foreground uppercase">
-            Songs to come
-          </p>
-          <button type="button" onClick={toggle} className="btn-royal px-7 py-3 text-xs">
-            {playing ? "Pause the music" : "Play the music"}
-          </button>
-        </div>
+      <Reveal variant="scale" className="mx-auto w-full max-w-sm">
+        <MusicPlayer coverNumber={FIRST.cover} />
       </Reveal>
     </SectionShell>
   );
 }
 
+const TRAVEL_LAYOUT = [
+  { cell: "md:col-span-2", aspect: "aspect-[4/5]", tilt: -4 },
+  { cell: "md:col-span-2 md:mt-20", aspect: "aspect-[4/3]", tilt: 3 },
+  { cell: "md:col-span-2", aspect: "aspect-[4/5]", tilt: -2 },
+  { cell: "md:col-span-2 md:col-start-2 md:-mt-10", aspect: "aspect-[4/3]", tilt: 4 },
+  { cell: "col-span-2 mx-auto w-2/3 md:mx-0 md:w-auto md:mt-6", aspect: "aspect-square", tilt: -3 },
+];
+
 export function TravelSection() {
-  const [first, ...rest] = site.travels;
+  const { travel } = site;
   return (
     <SectionShell
       id="journeys"
-      surface="persian"
-      chapter="Chapter Three"
-      title="Journeys"
-      lede="Every road was better travelled together."
+      surface="velvet"
+      chapter={travel.chapter}
+      title={travel.title}
+      lede={travel.lede}
     >
-      <div className="grid gap-12 md:grid-cols-5 md:gap-10">
-        <Reveal className="md:col-span-3">
-          <MemoryPanel photo={first ?? null} label="i" className="aspect-[4/3] md:h-full md:aspect-auto" />
-        </Reveal>
-        <div className="grid gap-12 sm:grid-cols-2 md:col-span-2 md:grid-cols-1 md:gap-10">
-          {rest.map((photo, index) => (
-            <Reveal key={index} delay={(index + 1) * 160}>
-              <MemoryPanel
-                photo={photo}
-                label={NUMERALS[index + 1] ?? ""}
-                className="aspect-[4/3]"
+      <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-6 md:gap-x-10">
+        {travel.photos.map((photo, index) => {
+          const layout = TRAVEL_LAYOUT[index % TRAVEL_LAYOUT.length];
+          if (!layout) return null;
+          return (
+            <Reveal
+              key={index}
+              delay={(index % 3) * 140}
+              variant={index % 2 === 0 ? "left" : "right"}
+              className={layout.cell}
+            >
+              <Print
+                slot={photo}
+                number={FIRST.travel + index}
+                aspect={layout.aspect}
+                tilt={layout.tilt}
               />
             </Reveal>
-          ))}
-        </div>
+          );
+        })}
+      </div>
+    </SectionShell>
+  );
+}
+
+const FAMILY_LAYOUT = [
+  { cell: "md:col-span-7", aspect: "aspect-[4/3]" },
+  { cell: "md:col-span-5 md:mt-16", aspect: "aspect-[4/5]" },
+  { cell: "md:col-span-5", aspect: "aspect-[4/5]" },
+  { cell: "md:col-span-7 md:mt-16", aspect: "aspect-[4/3]" },
+];
+
+export function FamilySection() {
+  const { family } = site;
+  return (
+    <SectionShell
+      id="family"
+      surface="persian"
+      chapter={family.chapter}
+      title={family.title}
+      lede={family.lede}
+    >
+      <div className="grid gap-14 md:grid-cols-12 md:gap-x-14 md:gap-y-16">
+        {family.photos.map((photo, index) => {
+          const layout = FAMILY_LAYOUT[index % FAMILY_LAYOUT.length];
+          if (!layout) return null;
+          return (
+            <Reveal
+              key={index}
+              variant={index % 2 === 0 ? "left" : "right"}
+              className={layout.cell}
+            >
+              <MemoryPanel slot={photo} number={FIRST.family + index} aspect={layout.aspect} />
+            </Reveal>
+          );
+        })}
+      </div>
+    </SectionShell>
+  );
+}
+
+function Portrait({
+  year,
+  slot,
+  number,
+  variant,
+}: {
+  year: string;
+  slot: PhotoSlot;
+  number: number;
+  variant: "left" | "right";
+}) {
+  return (
+    <Reveal variant={variant} className="flex flex-col items-center text-center">
+      <OvalFrame slot={slot} number={number} className="w-full max-w-[300px]" />
+      <p className="text-gold-foil mt-4 font-display text-4xl font-bold sm:text-6xl">{year}</p>
+      <p className="mt-2 text-base text-foreground/75 italic sm:text-lg">{slot.caption}</p>
+    </Reveal>
+  );
+}
+
+export function ThenNowSection() {
+  const { thenNow } = site;
+  return (
+    <SectionShell
+      id="then-and-now"
+      surface="velvet"
+      chapter={thenNow.chapter}
+      title={thenNow.title}
+      lede={thenNow.lede}
+    >
+      <div className="mx-auto grid max-w-3xl grid-cols-2 items-center gap-x-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8">
+        <Portrait year={thenNow.then.year} slot={thenNow.then.photo} number={FIRST.then} variant="left" />
+        <Reveal delay={300} className="hidden flex-col items-center gap-4 sm:flex">
+          <span className="h-16 w-px bg-linear-to-b from-transparent to-gold" />
+          <span className="font-script text-3xl whitespace-nowrap text-gold">{thenNow.between}</span>
+          <span className="h-16 w-px bg-linear-to-t from-transparent to-gold" />
+        </Reveal>
+        <Portrait year={thenNow.now.year} slot={thenNow.now.photo} number={FIRST.now} variant="right" />
       </div>
     </SectionShell>
   );
 }
 
 export function LetterSection() {
-  const { couple } = site;
+  const { letter } = site;
   return (
     <SectionShell
       id="letter"
-      surface="velvet"
-      chapter="Chapter Four"
-      title="A Letter"
-      lede="Some words are saved for last."
+      surface="persian"
+      chapter={letter.chapter}
+      title={letter.title}
+      lede={letter.lede}
     >
-      <Reveal className="mx-auto w-full max-w-lg">
-        <div className="parchment-sheet flex aspect-[3/4] flex-col items-center justify-center gap-6 px-[17%] py-[20%] text-center">
-          <p className="font-script text-5xl text-ink sm:text-6xl">My dearest…</p>
-          <Ornament className="text-gold-deep" />
-          <p className="text-xl text-ink/80 italic">A letter, yet to be written.</p>
-          <p className="font-display text-[0.65rem] tracking-[0.3em] text-ink/70 uppercase">
-            {couple.first} &amp; {couple.second}
-          </p>
+      <Reveal className="mx-auto w-full max-w-xl">
+        <div className="parchment-sheet flex min-h-[34rem] flex-col gap-6 px-[16%] py-[20%] sm:min-h-[44rem]">
+          <p className="font-script text-4xl leading-tight sm:text-5xl">{letter.greeting}</p>
+          <div className="flex flex-col gap-4 text-lg leading-relaxed italic sm:text-xl">
+            {letter.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+          <Ornament className="mx-auto mt-auto text-gold-deep" />
+          <div className="text-right">
+            <p className="text-lg italic">{letter.closing}</p>
+            <p className="mt-1 font-script text-4xl sm:text-5xl">{letter.signature}</p>
+          </div>
         </div>
       </Reveal>
     </SectionShell>
   );
 }
 
-export function Closing() {
-  const { couple, years } = site;
+export function Finale() {
+  const { couple, finale, images } = site;
   return (
     <footer className="surface-persian relative overflow-hidden">
       <div className="zari-rule" />
+      <GildedCorners />
       <img
-        src={site.images.floral}
+        src={images.doves}
         alt=""
         loading="lazy"
-        className="pointer-events-none absolute top-0 right-0 w-40 opacity-90 sm:w-64"
+        className="dove-drift pointer-events-none absolute top-[9%] right-[12%] w-24 sm:w-40"
       />
-      <img
-        src={site.images.floral}
-        alt=""
-        loading="lazy"
-        className="pointer-events-none absolute bottom-0 left-0 w-40 rotate-180 opacity-90 sm:w-64"
-      />
-      <Reveal className="relative mx-auto flex max-w-3xl flex-col items-center px-6 py-32 text-center md:py-44">
-        <p className="font-display text-xs tracking-[0.4em] text-gold uppercase">
-          {years} years &amp; counting
+      <Starburst className="twinkle pointer-events-none absolute bottom-[14%] left-[14%] h-20 sm:h-32" />
+      <Starburst className="twinkle pointer-events-none absolute bottom-[10%] left-[9%] h-10 [animation-delay:1.2s] sm:h-14" />
+
+      <Reveal
+        variant="scale"
+        className="relative mx-auto flex max-w-3xl flex-col items-center px-8 py-40 text-center md:py-56"
+      >
+        <p className="font-display text-xs tracking-[0.4em] text-gold uppercase">{finale.eyebrow}</p>
+        <h2 className="text-gold-foil mt-6 font-display text-5xl leading-tight font-bold sm:text-7xl">
+          {finale.headline}
+        </h2>
+        <p className="text-gold-foil mt-4 px-2 pb-2 font-script text-4xl leading-tight sm:text-6xl">
+          {finale.line}
         </p>
-        <p className="text-gold-foil mt-6 px-2 pb-3 font-script text-6xl leading-tight sm:text-8xl">
-          {couple.first} <span className="font-serif text-[0.6em] italic">&amp;</span>{" "}
-          {couple.second}
+        <Ornament className="mt-8" />
+        <p className="mt-8 font-script text-4xl text-ivory sm:text-5xl">
+          {couple.first} <span className="font-serif text-[0.6em] italic">&amp;</span> {couple.second}
         </p>
-        <Ornament className="mt-6" />
-        <p className="mt-6 font-display text-sm tracking-[0.3em] text-foreground/80 uppercase">
-          25 · XII · 2004 — 25 · XII · 2026
+        <p className="mt-5 font-display text-xs tracking-[0.3em] text-foreground/80 uppercase sm:text-sm">
+          {finale.dates}
         </p>
       </Reveal>
     </footer>

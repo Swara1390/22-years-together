@@ -10,22 +10,30 @@ export function SectionShell({
   chapter,
   title,
   lede,
+  backdrop,
   children,
 }: {
   id: string;
-  surface: "velvet" | "persian";
+  surface: "velvet" | "persian" | "none";
   chapter: string;
   title: string;
   lede: string;
+  /** Decorative artwork placed behind the section's content. */
+  backdrop?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={cn("relative", surface === "velvet" ? "surface-velvet" : "surface-persian")}
+      className={cn(
+        "relative overflow-hidden",
+        surface === "velvet" && "surface-velvet",
+        surface === "persian" && "surface-persian",
+      )}
     >
-      <div className="zari-rule" />
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-36">
+      {backdrop}
+      <div className="zari-rule relative" />
+      <div className="relative mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-36">
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <p className="font-display text-xs tracking-[0.4em] text-gold uppercase">{chapter}</p>
           <h2 className="text-gold-foil mt-5 font-display text-4xl leading-tight font-bold sm:text-5xl md:text-6xl">

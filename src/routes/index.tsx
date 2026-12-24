@@ -5,11 +5,14 @@ import { MusicControl } from "@/components/anniversary/MusicControl";
 import { MusicProvider, useMusic } from "@/components/anniversary/MusicProvider";
 import { Opening } from "@/components/anniversary/Opening";
 import {
-  Closing,
+  FamilySection,
+  Finale,
+  GallerySection,
   LetterSection,
-  MemoriesSection,
   MusicSection,
+  ThenNowSection,
   TravelSection,
+  WeddingSection,
 } from "@/components/anniversary/Sections";
 import { site } from "@/content/site";
 
@@ -72,12 +75,15 @@ function Page() {
     <div style={textureVars}>
       <main>
         <Hero revealed={phase !== "opening"} />
-        <MemoriesSection />
+        <WeddingSection />
+        <GallerySection />
         <MusicSection />
         <TravelSection />
+        <FamilySection />
+        <ThenNowSection />
         <LetterSection />
       </main>
-      <Closing />
+      <Finale />
       {phase !== "opening" && <MusicControl />}
       {phase !== "open" && <Opening onBegin={play} onReveal={handleReveal} onDone={handleDone} />}
     </div>

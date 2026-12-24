@@ -6,10 +6,13 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  variant = "rise",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** Direction the content arrives from. */
+  variant?: "rise" | "left" | "right" | "scale";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -34,6 +37,7 @@ export function Reveal({
     <div
       ref={ref}
       data-visible={visible}
+      data-variant={variant}
       className={cn("reveal", className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >

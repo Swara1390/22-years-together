@@ -1,33 +1,28 @@
 import { cn } from "@/lib/utils";
-import type { Photo } from "@/content/site";
+import type { PhotoSlot } from "@/content/site";
+import { SlotImage } from "./SlotImage";
 
-/** A zari-bordered velvet slot for one photograph. Shows a quiet placeholder until a photo is set. */
+/** A zari-bordered velvet slot for one photograph, with its caption beneath. */
 export function MemoryPanel({
-  photo,
-  label,
+  slot,
+  number,
+  aspect,
   className,
 }: {
-  photo: Photo | null;
-  label: string;
+  slot: PhotoSlot;
+  number: number;
+  /** Tailwind aspect class for the photo, e.g. "aspect-[4/5]". */
+  aspect: string;
   className?: string;
 }) {
   return (
-    <figure className={cn("memory-panel overflow-hidden", className)}>
-      {photo ? (
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-      ) : (
-        <figcaption className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-          <span className="font-script text-4xl text-gold/70">{label}</span>
-          <span className="font-display text-[0.65rem] tracking-[0.3em] text-muted-foreground uppercase">
-            Photograph to come
-          </span>
-        </figcaption>
-      )}
+    <figure className={className}>
+      <div className={cn("memory-panel overflow-hidden", aspect)}>
+        <SlotImage slot={slot} number={number} />
+      </div>
+      <figcaption className="mt-5 text-center text-base text-foreground/75 italic sm:text-lg">
+        {slot.caption}
+      </figcaption>
     </figure>
   );
 }
