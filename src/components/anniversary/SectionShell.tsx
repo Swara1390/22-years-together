@@ -3,10 +3,11 @@ import { cn } from "@/lib/utils";
 import { Ornament } from "./Ornament";
 import { Reveal } from "./Reveal";
 
-/** Shared layout for every chapter of the page: zari rule, chapter numeral, title, lede. */
+/** Shared layout for every chapter of the page: edge trim, chapter numeral, title, lede. */
 export function SectionShell({
   id,
   surface,
+  lace = false,
   chapter,
   title,
   lede,
@@ -14,7 +15,9 @@ export function SectionShell({
   children,
 }: {
   id: string;
-  surface: "velvet" | "persian" | "none";
+  surface: "velvet" | "silk" | "wine" | "oxblood" | "paper" | "none";
+  /** Hang a strip of ivory lace along the top edge instead of the gold rule. */
+  lace?: boolean;
   chapter: string;
   title: string;
   lede: string;
@@ -27,12 +30,11 @@ export function SectionShell({
       id={id}
       className={cn(
         "relative overflow-hidden",
-        surface === "velvet" && "surface-velvet",
-        surface === "persian" && "surface-persian",
+        surface !== "none" && `surface-${surface}`,
       )}
     >
       {backdrop}
-      <div className="zari-rule relative" />
+      <div className={cn("relative", lace ? "lace-trim" : "zari-rule")} />
       <div className="relative mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-36">
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <p className="font-display text-xs tracking-[0.4em] text-gold uppercase">{chapter}</p>

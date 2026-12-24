@@ -37,7 +37,11 @@ export const Route = createFileRoute("/")({
 /** Textures are exposed as CSS variables so every surface in styles.css can use them. */
 const textureVars = {
   "--img-velvet": `url(${site.textures.velvet})`,
-  "--img-persian": `url(${site.textures.persian})`,
+  "--img-velvet-drape": `url(${site.textures.velvetDrape})`,
+  "--img-silk": `url(${site.textures.silk})`,
+  "--img-paper": `url(${site.textures.paper})`,
+  "--img-lace": `url(${site.textures.lace})`,
+  "--img-envelope": `url(${site.textures.envelope})`,
   "--img-curtain": `url(${site.textures.curtain})`,
   "--img-parchment": `url(${site.textures.parchment})`,
 } as CSSProperties;

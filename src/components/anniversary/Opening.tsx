@@ -52,7 +52,7 @@ export function Opening({
   return (
     <div className="opening" role="dialog" aria-label="Anniversary invitation">
       <div
-        className={cn("opening-scene surface-persian", stage === "curtainsOpening" && "invisible")}
+        className={cn("opening-scene surface-velvet", stage === "curtainsOpening" && "invisible")}
       >
         <button
           type="button"
@@ -67,35 +67,8 @@ export function Opening({
                 {couple.monogram}
               </span>
             </div>
-            <div className="envelope-pocket envelope-velvet">
-              <svg className="envelope-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path
-                  d="M0 100 L50 56 L100 100"
-                  fill="none"
-                  className="stroke-wine-deep/70"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M0 0 L50 56 L100 0"
-                  fill="none"
-                  className="stroke-gold/70"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </div>
-            <div className="envelope-flap envelope-velvet">
-              <svg className="envelope-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path
-                  d="M0 0 L50 100 L100 0"
-                  fill="none"
-                  className="stroke-gold"
-                  strokeWidth="3"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </div>
+            <div className="envelope-pocket envelope-paper" />
+            <div className="envelope-flap envelope-paper" />
             <img
               src={site.images.seal}
               alt=""

@@ -7,6 +7,7 @@ import { Ornament } from "./Ornament";
 import { OvalFrame } from "./OvalFrame";
 import { Print } from "./Print";
 import { Reveal } from "./Reveal";
+import { Scroll } from "./Scroll";
 import { SectionShell } from "./SectionShell";
 import { Starburst } from "./Starburst";
 
@@ -39,7 +40,7 @@ export function WeddingSection() {
   return (
     <SectionShell
       id="wedding"
-      surface="velvet"
+      surface="silk"
       chapter={wedding.chapter}
       title={wedding.title}
       lede={wedding.lede}
@@ -54,6 +55,12 @@ export function WeddingSection() {
     >
       <Reveal variant="scale" className="relative mx-auto w-[min(74vw,400px)]">
         <OvalFrame slot={wedding.photo} number={FIRST.wedding} />
+        <img
+          src={images.bow}
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute top-[1%] left-1/2 w-[30%] -translate-x-1/2 -rotate-3 drop-shadow-[0_10px_12px_oklch(0_0_0/0.6)]"
+        />
         <img
           src={images.floral}
           alt=""
@@ -77,7 +84,8 @@ export function GallerySection() {
   return (
     <SectionShell
       id="gallery"
-      surface="persian"
+      surface="wine"
+      lace
       chapter={gallery.chapter}
       title={gallery.title}
       lede={gallery.lede}
@@ -208,14 +216,30 @@ const FAMILY_LAYOUT = [
 ];
 
 export function FamilySection() {
-  const { family } = site;
+  const { family, images } = site;
   return (
     <SectionShell
       id="family"
-      surface="persian"
+      surface="paper"
       chapter={family.chapter}
       title={family.title}
       lede={family.lede}
+      backdrop={
+        <>
+          <img
+            src={images.floral}
+            alt=""
+            loading="lazy"
+            className="pointer-events-none absolute top-0 right-0 w-[44vw] max-w-sm"
+          />
+          <img
+            src={images.floral}
+            alt=""
+            loading="lazy"
+            className="pointer-events-none absolute bottom-0 left-0 w-[38vw] max-w-xs rotate-180"
+          />
+        </>
+      }
     >
       <div className="grid gap-14 md:grid-cols-12 md:gap-x-14 md:gap-y-16">
         {family.photos.map((photo, index) => {
@@ -261,7 +285,8 @@ export function ThenNowSection() {
   return (
     <SectionShell
       id="then-and-now"
-      surface="velvet"
+      surface="oxblood"
+      lace
       chapter={thenNow.chapter}
       title={thenNow.title}
       lede={thenNow.lede}
@@ -269,7 +294,7 @@ export function ThenNowSection() {
       <div className="mx-auto grid max-w-3xl grid-cols-2 items-center gap-x-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8">
         <Portrait year={thenNow.then.year} slot={thenNow.then.photo} number={FIRST.then} variant="left" />
         <Reveal delay={300} className="hidden flex-col items-center gap-4 sm:flex">
-          <span className="h-16 w-px bg-linear-to-b from-transparent to-gold" />
+          <img src={site.images.bow} alt="" loading="lazy" className="w-20" />
           <span className="font-script text-3xl whitespace-nowrap text-gold">{thenNow.between}</span>
           <span className="h-16 w-px bg-linear-to-t from-transparent to-gold" />
         </Reveal>
@@ -284,25 +309,25 @@ export function LetterSection() {
   return (
     <SectionShell
       id="letter"
-      surface="persian"
+      surface="silk"
       chapter={letter.chapter}
       title={letter.title}
       lede={letter.lede}
     >
-      <Reveal className="mx-auto w-full max-w-xl">
-        <div className="parchment-sheet flex min-h-[34rem] flex-col gap-6 px-[16%] py-[20%] sm:min-h-[44rem]">
-          <p className="font-script text-4xl leading-tight sm:text-5xl">{letter.greeting}</p>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed italic sm:text-xl">
+      <Reveal className="-mx-6 sm:mx-auto sm:w-full sm:max-w-2xl">
+        <Scroll>
+          <p className="font-script text-3xl leading-tight sm:text-5xl">{letter.greeting}</p>
+          <div className="flex flex-col gap-3 text-[1.05rem] leading-snug font-medium italic sm:gap-4 sm:text-xl sm:leading-relaxed">
             {letter.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
-          <Ornament className="mx-auto mt-auto text-gold-deep" />
+          <Ornament className="mx-auto mt-auto h-4 w-32 text-ink/70 sm:h-5 sm:w-44" />
           <div className="text-right">
-            <p className="text-lg italic">{letter.closing}</p>
-            <p className="mt-1 font-script text-4xl sm:text-5xl">{letter.signature}</p>
+            <p className="text-[1.05rem] leading-snug font-medium italic sm:text-xl">{letter.closing}</p>
+            <p className="mt-1 font-script text-3xl sm:text-5xl">{letter.signature}</p>
           </div>
-        </div>
+        </Scroll>
       </Reveal>
     </SectionShell>
   );
@@ -311,9 +336,15 @@ export function LetterSection() {
 export function Finale() {
   const { couple, finale, images } = site;
   return (
-    <footer className="surface-persian relative overflow-hidden">
+    <footer className="surface-velvet relative overflow-hidden">
       <div className="zari-rule" />
       <GildedCorners />
+      <img
+        src={images.chandelier}
+        alt=""
+        loading="lazy"
+        className="pointer-events-none absolute top-0 left-1/2 w-40 -translate-x-1/2 drop-shadow-[0_0_40px_oklch(0.9_0.045_88/0.35)] sm:w-60"
+      />
       <img
         src={images.doves}
         alt=""
@@ -325,7 +356,7 @@ export function Finale() {
 
       <Reveal
         variant="scale"
-        className="relative mx-auto flex max-w-3xl flex-col items-center px-8 py-40 text-center md:py-56"
+        className="relative mx-auto flex max-w-3xl flex-col items-center px-8 pt-60 pb-40 text-center sm:pt-80 md:pb-56"
       >
         <p className="font-display text-xs tracking-[0.4em] text-gold uppercase">{finale.eyebrow}</p>
         <h2 className="text-gold-foil mt-6 font-display text-5xl leading-tight font-bold sm:text-7xl">

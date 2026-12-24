@@ -6,17 +6,26 @@
  * in `src` (for example an import from src/assets) and edit the one-line caption.
  * A slot with `src: null` shows an elegant empty frame.
  */
+import bow from "@/assets/bow.webp";
+import chandelier from "@/assets/chandelier.webp";
 import curtain from "@/assets/curtain.webp";
 import doves from "@/assets/doves.webp";
+import envelope from "@/assets/envelope.webp";
 import floral from "@/assets/floral.webp";
 import frame from "@/assets/frame.webp";
 import gildedCorner from "@/assets/gilded-corner.webp";
+import lace from "@/assets/lace.webp";
 import manuscript from "@/assets/manuscript.webp";
 import ovalFrame from "@/assets/oval-frame.webp";
+import paper from "@/assets/paper.webp";
 import parchment from "@/assets/parchment.webp";
-import persian from "@/assets/persian.webp";
 import rosesPainting from "@/assets/roses-painting.webp";
+import scrollBottom from "@/assets/scroll-bottom.webp";
+import scrollMid from "@/assets/scroll-mid.webp";
+import scrollTop from "@/assets/scroll-top.webp";
 import seal from "@/assets/seal.webp";
+import silk from "@/assets/silk.webp";
+import velvetDrape from "@/assets/velvet-drape.webp";
 import velvet from "@/assets/velvet.webp";
 import musicAsset from "@/assets/anniversary_theme.mp3.asset.json";
 
@@ -39,8 +48,22 @@ export const site = {
   },
 
   /** Decorative artwork (not photographs). */
-  textures: { curtain, velvet, persian, parchment },
-  images: { frame, ovalFrame, seal, floral, gildedCorner, manuscript, rosesPainting, doves },
+  /** `envelope` is the closed envelope without its seal; `images.seal` sits on top of it. */
+  textures: { curtain, velvet, velvetDrape, silk, paper, parchment, lace, envelope },
+  images: {
+    frame,
+    ovalFrame,
+    seal,
+    floral,
+    bow,
+    chandelier,
+    gildedCorner,
+    manuscript,
+    rosesPainting,
+    doves,
+    /** The letter scroll, in three pieces so the middle can lengthen with the letter. */
+    scroll: { top: scrollTop, middle: scrollMid, bottom: scrollBottom },
+  },
 
   /** Photo 1 — the gold frame behind the curtains. */
   hero: {

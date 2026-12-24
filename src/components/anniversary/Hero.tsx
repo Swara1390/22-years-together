@@ -7,11 +7,17 @@ import { Ornament } from "./Ornament";
 export function Hero({ revealed }: { revealed: boolean }) {
   const { couple, hero, weddingDate } = site;
   return (
-    <section className="surface-velvet relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-[16vw] py-16 sm:px-[14vw]">
+    <section className="surface-stage relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-[16vw] pt-[17svh] pb-12 sm:px-[14vw]">
       <Curtains open className="is-static" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-wine-deep to-transparent" />
 
-      <div className="hero-frame relative w-[min(62vw,50svh,480px)]" data-revealed={revealed}>
+      <img
+        src={site.images.chandelier}
+        alt=""
+        className="pointer-events-none absolute top-0 left-1/2 h-[19svh] -translate-x-1/2 drop-shadow-[0_0_40px_oklch(0.9_0.045_88/0.35)]"
+      />
+
+      <div className="hero-frame relative w-[min(60vw,40svh,440px)]" data-revealed={revealed}>
         <GoldFrame
           photo={hero.photo}
           placeholder={
@@ -28,7 +34,7 @@ export function Hero({ revealed }: { revealed: boolean }) {
       </div>
 
       <div
-        className="hero-reveal relative mt-8 flex flex-col items-center text-center sm:mt-10"
+        className="hero-reveal relative mt-6 flex flex-col items-center text-center sm:mt-8"
         data-revealed={revealed}
       >
         <p className="text-gold-foil px-2 pb-2 font-script text-[clamp(2rem,5vw,3.5rem)] leading-tight">
